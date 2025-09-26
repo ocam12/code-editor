@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width initial-scale=1">
+        <title>Code Editor</title>
+        <link rel = "stylesheet" href = "styles.css">
+    </head>
+
+    <body>
+        <header>
+            <div class = "title-container">
+                <div class = "title">
+                    <h1>Code Editor</h1>
+                </div>
+            </div>
+            <div class = "button-container">
+                <button id = "saveBtn" class = "btn secondary-btn" title = "Save work locally">Save</button>
+                <button id = "loadBtn" class = "btn secondary-btn" title = "Load work">Load</button>
+            </div>
+        </header>
+
+        <main>
+            <aside class = "card stack panel">
+                <h2>Task / Assignment</h2>
+
+                <div id = "assignmentContainer" class = "stack">
+                    <label for = "assignment">Task Description:</label>
+                    <textarea id = "assignment" class = "text" placeholder = "Write the task description here..."></textarea>
+                </div>
+            
+                <div id = "tipContainer" class = "stack muted">
+                    <p>
+                        Tip: <span class = "shortcut">Ctrl</span> + <span class = "shortcut">S</span> to save,
+                        <span class = "shortcut">Ctrl</span> + <span class = "shortcut">Enter</span> to run.
+                    </p>
+                </div>
+            
+            </aside>
+
+            <section id = "editorSection" class = "stack card panel">
+                <div id = "headerRow" class = "row">
+                    <h2>HTML / CSS / JS</h2>
+                    <div class = "row">
+                        <button id = "runWeb" class = "primary-btn btn">Run</button>
+                        <button id = "openPreview" class = "secondary-btn btn">Open preview</button>
+                    </div>
+                </div>
+
+                <div id = "tabsList" class = "tabs" role = "tabslist" aria-label = "web editors">
+                    <button id = "HTMLTab" class = "tab active" role = "tab" aria-selected = "true" tabindex = "0" data-pane = "html">HTML</button>
+                    <button id = "CSSTab" class = "tab" role = "tab" aria-selected = "false" tabindex = "-1" data-pane = "css">CSS</button>
+                    <button id = "JSTab" class = "tab" role = "tab" aria-selected = "false" tabindex = "-1" data-pane = "js">JS</button>
+                </div>
+
+                <div class = "editor-container" data-pane = "html">
+                    <div id = "editorHTML" class = "editor"></div>
+                </div>
+                <div class = "editor-container" data-pane = "css" hidden>
+                    <div id = "editorCSS" class = "editor"></div>
+                </div>
+                <div class = "editor-container" data-pane = "js" hidden>
+                    <div id = "editorJS" class = "editor"></div>
+                </div>
+
+                <div class = "stack">
+                    <h3>Preview</h3>
+                    <iframe id = "preview" class = "preview" sandbox = "allow-scripts allow-same-origin allow-modals allow-forms"></iframe>
+                </div>
+            </section>
+
+            <aside class = "card stack panel">
+                <h2>Output</h2>
+                <div id = "output" class = "out" aria-live = "polite"></div>
+                <div class = "right-container row">
+                    <button id = "clearLog" class = "btn warning">Clear Log</button>
+                </div>
+                <h3>Help</h3>
+                <ul class = "notes-container muted">
+                    <li>Write code in either the HTML tab, the CSS tab, or the JavaScript tab.</li>
+                    <li>You can save and load files with the buttons above.</li>
+                </ul>
+            </aside>
+        </main>
+
+        <footer class = "footer">
+            <p>A project made by Oliver Young</p>
+        </footer>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.3/ace.js"></script>
+         <script type = "module" src = "script.js"></script>
+    </body>
+</html>
